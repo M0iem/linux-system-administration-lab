@@ -1,0 +1,40 @@
+============================================================
+        LINUX ADMINISTRATION - QUICK REFERENCE
+============================================================
+
+NETWORK COMMANDS:
+  ip addr show              # Show all network interfaces
+  ip route show             # Show routing table
+  ping -c 4 host            # Test connectivity
+  traceroute host           # Trace network path
+  mtr -r -c 10 host         # Network diagnostic tool
+  ss -tulpn                 # Show listening ports
+  nmap -sS host             # Port scan (stealth)
+  netstat -i                # Network statistics
+
+DNS COMMANDS:
+  nslookup domain           # Query DNS server
+  dig domain                # Detailed DNS query
+  host domain               # Simple DNS lookup
+  cat /etc/resolv.conf      # View DNS configuration
+
+TOOL TESTS:
+  nc -zv host port          # Test if port is open
+  telnet host port          # Connect to service
+  tcpdump -i eth0           # Capture network packets
+  whois domain              # Domain information
+
+FILE OPERATIONS:
+  ls -la                    # List files with details
+  chmod +x script.sh        # Make script executable
+  cat > file << 'EOF'       # Create file with content
+  mkdir -p path             # Create directory structure
+
+SYSTEM INFO:
+  uname -a                  # All system information
+  free -h                   # Memory usage
+  df -h                     # Disk usage
+  uptime                    # System uptime
+  whoami                    # Current user
+
+============================================================

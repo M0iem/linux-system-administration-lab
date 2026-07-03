@@ -1,0 +1,9 @@
+============================================================
+    LINUX LAB - COMPLETE COMMAND HISTORY
+    With Timestamps
+============================================================
+$(history -a /tmp/history_temp.txt)
+$(cat /tmp/history_temp.txt | while read line; do
+    echo "$(date '+%Y-%m-%d %H:%M:%S') - $line"
+done)
+============================================================

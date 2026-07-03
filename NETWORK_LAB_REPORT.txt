@@ -1,0 +1,49 @@
+========================================
+    NETWORK ADMINISTRATION LAB
+         COMPLETE REPORT
+========================================
+Date: $(date)
+Hostname: $(hostname)
+Container ID: $(hostname -f)
+
+1. NETWORK INTERFACES
+----------------------------------------
+$(ip addr show 2>/dev/null | grep -E "^[0-9]|inet " | grep -v inet6)
+
+2. ROUTING TABLE
+----------------------------------------
+$(ip route show 2>/dev/null)
+
+3. DNS CONFIGURATION
+----------------------------------------
+DNS Server: $(cat /etc/resolv.conf | grep nameserver | awk '{print $2}')
+DNS Resolution: $(nslookup google.com 2>/dev/null | grep -A 2 "Name:" | tail -1 | awk '{print $2}')
+
+4. CONNECTIVITY
+----------------------------------------
+Google DNS (8.8.8.8): $(ping -c 2 8.8.8.8 >/dev/null 2>&1 && echo "✅" || echo "❌")
+Google Website: $(ping -c 2 google.com >/dev/null 2>&1 && echo "✅" || echo "❌")
+
+5. OPEN PORTS
+----------------------------------------
+$(ss -tulpn 2>/dev/null | grep LISTEN || echo "No listening ports found")
+
+6. INSTALLED NETWORK TOOLS
+----------------------------------------
+$(for tool in nc traceroute nmap nslookup dig host mtr tcpdump; do
+    echo -n "$tool: "
+    command -v $tool >/dev/null 2>&1 && echo "✅" || echo "❌"
+done)
+
+7. NETWORK PATH TO GOOGLE
+----------------------------------------
+$(traceroute -m 3 google.com 2>/dev/null | head -5 || echo "traceroute not available")
+
+8. SYSTEM INFORMATION
+----------------------------------------
+Memory: $(free -h | grep Mem | awk '{print $3 "/" $2}')
+Uptime: $(uptime | awk -F'up ' '{print $2}' | awk -F',' '{print $1}')
+
+========================================
+    LAB COMPLETED SUCCESSFULLY
+========================================

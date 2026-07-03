@@ -1,0 +1,25 @@
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Script backups
+*.bak
+*.backup
+
+# Large files
+*.ova
+*.iso
+*.zip
+*.gz
