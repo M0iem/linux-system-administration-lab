@@ -2,10 +2,7 @@
     NETWORK ADMINISTRATION LAB
          COMPLETE REPORT
 ========================================
-Date: $(date)
-Hostname: $(hostname)
-Container ID: $(hostname -f)
-
+Date: 3 july
 1. NETWORK INTERFACES
 ----------------------------------------
 $(ip addr show 2>/dev/null | grep -E "^[0-9]|inet " | grep -v inet6)
